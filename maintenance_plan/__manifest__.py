@@ -3,13 +3,13 @@
 {
     "name": "Maintenance Plan",
     "summary": "Extends preventive maintenance planning",
-    "version": "15.0.1.2.0",
+    "version": "15.0.1.3.0",
     "author": "Camptocamp SA, ForgeFlow, Odoo Community Association (OCA)",
     "license": "AGPL-3",
     "category": "Maintenance",
     "website": "https://github.com/OCA/maintenance",
     "images": [],
-    "depends": ["maintenance"],
+    "depends": ["base_maintenance"],
     "data": [
         "security/ir.model.access.csv",
         "security/maintenance_security.xml",
