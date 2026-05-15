@@ -1,3 +1,7 @@
+.. image:: https://odoo-community.org/readme-banner-image
+   :target: https://odoo-community.org/get-involved?utm_source=readme
+   :alt: Odoo Community Association
+
 ================
 Base Maintenance
 ================
@@ -13,7 +17,7 @@ Base Maintenance
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/licence-LGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fmaintenance-lightgray.png?logo=github
@@ -33,9 +37,11 @@ some basic features that are standard in other Odoo apps:
 
 * Team leader in maintenance team.
 * Description field in maintenance team.
-* Creates the unexisting search view for maintenance team.
+* Search view for maintenance team.
 * Empty button box on maintenance request to be extended by other modules.
 * Maintenance Request Report
+* Filter the Responsible field on maintenance requests to only show the
+  selected team's members.
 
 **Table of contents**
 
@@ -66,6 +72,7 @@ Contributors
 * Lois Rilo <lois.rilo@forgeflow.com>
 * Marcel Savegnago <marcel.savegnago@escodoo.com.br>
 * David Alonso <david.alonso@solvos.es>
+* Cristiano Mafra Junior <cristiano.mafra@escodoo.com.br>
 
 Maintainers
 ~~~~~~~~~~~
