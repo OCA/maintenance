@@ -21,7 +21,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
-[base_maintenance](base_maintenance/) | 16.0.1.0.2 |  | Base Maintenance
+[base_maintenance](base_maintenance/) | 16.0.1.0.3 |  | Base Maintenance
 [base_maintenance_config](base_maintenance_config/) | 16.0.1.0.0 |  | Provides general settings for the Maintenance App
 [base_maintenance_group](base_maintenance_group/) | 16.0.1.0.0 |  | Provides base access groups for the Maintenance App
 [hr_maintenance_security](hr_maintenance_security/) | 16.0.1.0.0 |  | HR Maintenance Security
