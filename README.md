@@ -29,6 +29,7 @@ addon | version | maintainers | summary
 [maintenance_equipment_certification](maintenance_equipment_certification/) | 18.0.1.0.0 | <a href='https://github.com/cubells'><img src='https://github.com/cubells.png' width='32' height='32' style='border-radius:50%;' alt='cubells'/></a> | Add to store certifications associated with a equipment.
 [maintenance_equipment_contract](maintenance_equipment_contract/) | 18.0.1.1.0 |  | Manage equipment contracts
 [maintenance_equipment_hierarchy](maintenance_equipment_hierarchy/) | 18.0.1.0.0 | <a href='https://github.com/dalonsod'><img src='https://github.com/dalonsod.png' width='32' height='32' style='border-radius:50%;' alt='dalonsod'/></a> | Manage equipment hierarchy
+[maintenance_equipment_image](maintenance_equipment_image/) | 18.0.1.0.0 | <a href='https://github.com/pedrocasi'><img src='https://github.com/pedrocasi.png' width='32' height='32' style='border-radius:50%;' alt='pedrocasi'/></a> | Adds images to equipment.
 [maintenance_equipment_ref](maintenance_equipment_ref/) | 18.0.1.0.0 |  | Adds reference field to maintenance equipment
 [maintenance_equipment_sequence](maintenance_equipment_sequence/) | 18.0.1.0.0 |  | Adds sequence to maintenance equipment defined in the equipment's category
 [maintenance_equipment_status](maintenance_equipment_status/) | 18.0.1.0.0 |  | Maintenance Equipment Status
