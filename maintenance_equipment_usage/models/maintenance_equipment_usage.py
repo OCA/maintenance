@@ -19,7 +19,6 @@ class MaintenanceEquipmentUsage(models.Model):
     )
     user_id = fields.Many2one(
         comodel_name="res.users",
-        string="User",
         required=True,
         tracking=True,
     )
@@ -55,7 +54,6 @@ class MaintenanceEquipmentUsage(models.Model):
     )
     equipment_id = fields.Many2one(
         comodel_name="maintenance.equipment",
-        string="Equipment",
         required=True,
         tracking=True,
     )
@@ -79,7 +77,6 @@ class MaintenanceEquipmentUsage(models.Model):
     )
     company_id = fields.Many2one(
         comodel_name="res.company",
-        string="Company",
         required=True,
         index=True,
         default=lambda self: self.env.company.id,
