@@ -7,11 +7,18 @@
             <list decoration-muted="state in ('done','cancel')">
                 <field name="name" />
                 <field name="equipment_id" />
-                <field name="user_id" />
-                <field name="partner_id" />
+                <field name="user_id" widget="many2one_avatar_user" />
+                <field name="partner_id" widget="many2one_avatar" />
                 <field name="date_picking" />
                 <field name="date_return" />
-                <field name="state" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'reserved'"
+                    decoration-warning="state == 'in_use'"
+                    decoration-success="state == 'returned'"
+                    decoration-muted="state == 'cancel'"
+                />
             </list>
         </field>
     </record>
@@ -25,6 +32,7 @@
                         name="action_pick"
                         invisible="state not in ('draft','reserved')"
                         string="Pick"
+                        icon="fa-sign-out"
                         type="object"
                         class="oe_highlight"
                     />
@@ -32,6 +40,7 @@
                         name="action_return"
                         invisible="state!='in_use'"
                         string="Return"
+                        icon="fa-sign-in"
                         type="object"
                         class="oe_highlight"
                     />
@@ -39,6 +48,7 @@
                         name="action_cancel"
                         invisible="state not in ('draft','reserved','in_use')"
                         string="Cancel"
+                        icon="fa-times"
                         type="object"
                     />
                     <field name="state" widget="statusbar" />

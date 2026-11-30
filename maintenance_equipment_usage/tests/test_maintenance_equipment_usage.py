@@ -53,6 +53,23 @@ class TestMaintenanceEquipmentUsage(BaseCommon):
         equipment_usage2.action_pick()
         self.assertEqual(equipment_usage2.state, "in_use")
 
+    def test_picking_return_users_from_user_id(self):
+        other_user = new_test_user(self.env, login="test_other_usage_user")
+        usage = self.env["maintenance.equipment.usage"].create(
+            {"equipment_id": self.equipment.id, "user_id": self.user.id}
+        )
+        self.assertEqual(usage.picking_user_id, self.user)
+        self.assertEqual(usage.return_user_id, self.user)
+
+        usage.user_id = other_user
+        self.assertEqual(usage.picking_user_id, other_user)
+        self.assertEqual(usage.return_user_id, other_user)
+
+        usage.write({"picking_user_id": self.user.id, "return_user_id": self.user.id})
+        usage.invalidate_recordset(["picking_user_id", "return_user_id"])
+        self.assertEqual(usage.picking_user_id, self.user)
+        self.assertEqual(usage.return_user_id, self.user)
+
     def test_compute_usage_count(self):
         equipment_usage2 = self.env["maintenance.equipment.usage"].create(
             {"equipment_id": self.equipment.id, "user_id": self.user.id}

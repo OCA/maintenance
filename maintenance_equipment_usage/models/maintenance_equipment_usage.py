@@ -26,11 +26,19 @@ class MaintenanceEquipmentUsage(models.Model):
     picking_user_id = fields.Many2one(
         comodel_name="res.users",
         string="Picked up by",
+        compute="_compute_picking_return_users",
+        store=True,
+        readonly=False,
+        precompute=True,
         tracking=True,
     )
     return_user_id = fields.Many2one(
         comodel_name="res.users",
         string="Returned by",
+        compute="_compute_picking_return_users",
+        store=True,
+        readonly=False,
+        precompute=True,
         tracking=True,
     )
     date_picking = fields.Datetime(
@@ -107,8 +115,8 @@ class MaintenanceEquipmentUsage(models.Model):
         to_cancel.state = "cancel"
         return True
 
-    @api.onchange("user_id")
-    def _onchange_user_id(self):
+    @api.depends("user_id")
+    def _compute_picking_return_users(self):
         for usage in self:
             usage.picking_user_id = usage.user_id
             usage.return_user_id = usage.user_id
