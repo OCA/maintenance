@@ -1,6 +1,6 @@
 # Copyright 2023 Tecnativa - Víctor Martínez
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
-from odoo import fields, models
+from odoo import models
 
 
 class Followers(models.Model):
@@ -24,8 +24,8 @@ class Followers(models.Model):
             for partner_id in partner_ids:
                 if subtype.id in subtypes[partner_id]:
                     partner = partner_model.browse(partner_id)
-                    user = fields.first(partner.user_ids)
-                    if not user or (user and not user.has_group(group)):
+                    user = partner.user_ids[:1]
+                    if not user or not user.has_group(group):
                         subtypes[partner_id].remove(subtype.id)
         return super()._add_followers(
             res_model=res_model,
