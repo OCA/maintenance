@@ -68,3 +68,14 @@ class TestMaintenanceSecurity(BaseCommon):
         items = self.env["ir.ui.menu"]._visible_menu_ids()
         for maintenance_menu in self.maintenance_menus:
             self.assertTrue(maintenance_menu.id in items)
+
+    def test_maintenance_equipment_partner_without_user(self):
+        mt_mat_assign = self.env.ref("maintenance.mt_mat_assign")
+        partner = self.env["res.partner"].create({"name": "Test partner"})
+        self.equipment.message_subscribe(
+            partner_ids=partner.ids, subtype_ids=mt_mat_assign.ids
+        )
+        follower = self.equipment.message_follower_ids.filtered(
+            lambda x: x.partner_id == partner
+        )
+        self.assertNotIn(mt_mat_assign, follower.subtype_ids)
