@@ -6,6 +6,8 @@ from odoo.tests.common import users
 
 from odoo.addons.base.tests.common import BaseCommon
 
+from ..hooks import uninstall_hook
+
 
 class TestMaintenanceSecurity(BaseCommon):
     @classmethod
@@ -79,3 +81,10 @@ class TestMaintenanceSecurity(BaseCommon):
             lambda x: x.partner_id == partner
         )
         self.assertNotIn(mt_mat_assign, follower.subtype_ids)
+
+    def test_uninstall_hook_restores_menu_groups(self):
+        uninstall_hook(self.env)
+        self.env.registry.clear_cache()
+        items = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
+        for maintenance_menu in self.maintenance_menus:
+            self.assertIn(maintenance_menu.id, items)

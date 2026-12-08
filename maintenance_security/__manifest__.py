@@ -14,5 +14,6 @@
         "views/maintenance_views.xml",
     ],
     "installable": True,
+    "uninstall_hook": "uninstall_hook",
     "maintainers": ["victoralmau"],
 }
