@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Redefine the permissions to display the maintenance menus. !-->
+    <record model="ir.ui.menu" id="maintenance.menu_maintenance_title">
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('maintenance.group_equipment_manager')])]"
+        />
+    </record>
+    <record model="ir.ui.menu" id="maintenance.menu_m_dashboard">
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('maintenance.group_equipment_manager')])]"
+        />
+    </record>
+    <record model="ir.ui.menu" id="maintenance.menu_m_request">
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('maintenance.group_equipment_manager')])]"
+        />
+    </record>
+    <record model="ir.ui.menu" id="maintenance.menu_m_request_form">
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('maintenance.group_equipment_manager')])]"
+        />
+    </record>
+    <record model="ir.ui.menu" id="maintenance.menu_m_request_calendar">
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('maintenance.group_equipment_manager')])]"
+        />
+    </record>
+    <record model="ir.ui.menu" id="maintenance.menu_equipment_form">
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('maintenance.group_equipment_manager')])]"
+        />
+    </record>
+    <record model="ir.ui.menu" id="maintenance.menu_m_reports">
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('maintenance.group_equipment_manager')])]"
+        />
+    </record>
+    <record model="ir.ui.menu" id="maintenance.menu_m_reports_oee">
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('maintenance.group_equipment_manager')])]"
+        />
+    </record>
+    <record model="ir.ui.menu" id="maintenance.menu_m_reports_losses">
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('maintenance.group_equipment_manager')])]"
+        />
+    </record>
+</odoo>
