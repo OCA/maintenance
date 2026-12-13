@@ -82,9 +82,42 @@ class TestMaintenanceSecurity(BaseCommon):
         )
         self.assertNotIn(mt_mat_assign, follower.subtype_ids)
 
+    def test_maintenance_equipment_follower_without_assign_subtype(self):
+        mt_comment = self.env.ref("mail.mt_comment")
+        partner = self.env["res.partner"].create({"name": "Test partner"})
+        self.equipment.message_subscribe(
+            partner_ids=partner.ids, subtype_ids=mt_comment.ids
+        )
+        follower = self.equipment.message_follower_ids.filtered(
+            lambda x: x.partner_id == partner
+        )
+        self.assertEqual(follower.subtype_ids, mt_comment)
+
+    def test_maintenance_request_follower_is_not_filtered(self):
+        mt_req_status = self.env.ref("maintenance.mt_req_status")
+        partner = self.env["res.partner"].create({"name": "Test partner"})
+        request = self.env["maintenance.request"].create(
+            {"name": "Test request", "equipment_id": self.equipment.id}
+        )
+        request.message_subscribe(
+            partner_ids=partner.ids, subtype_ids=mt_req_status.ids
+        )
+        follower = request.message_follower_ids.filtered(
+            lambda x: x.partner_id == partner
+        )
+        self.assertEqual(follower.subtype_ids, mt_req_status)
+
     def test_uninstall_hook_restores_menu_groups(self):
         uninstall_hook(self.env)
         self.env.registry.clear_cache()
         items = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
         for maintenance_menu in self.maintenance_menus:
             self.assertIn(maintenance_menu.id, items)
+
+    def test_uninstall_hook_skips_deleted_menus(self):
+        title = self.env.ref("maintenance.menu_maintenance_title")
+        dashboard = self.env.ref("maintenance.menu_m_dashboard")
+        (title | dashboard).unlink()
+        uninstall_hook(self.env)
+        request_menu = self.env.ref("maintenance.menu_m_request")
+        self.assertIn(self.env.ref("base.group_user"), request_menu.group_ids)
