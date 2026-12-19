@@ -19,19 +19,6 @@
         </field>
     </record>
 
-    <record id="hr_equipment_request_view_tree" model="ir.ui.view">
-        <field name="name">equipment.request.list@maintenance_plan</field>
-        <field name="model">maintenance.request</field>
-        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_tree" />
-        <field name="arch" type="xml">
-            <xpath expr="field[@name='request_date']" position="attributes">
-                <!-- Remove the "base.group_no_one" technical restriction -->
-                <attribute name="groups" />
-                <attribute name="optional">show</attribute>
-            </xpath>
-        </field>
-    </record>
-
     <record id="hr_equipment_request_action_from_plan" model="ir.actions.act_window">
         <field name="name">Maintenance Requests</field>
         <field name="path">maintenance-plan-requests</field>

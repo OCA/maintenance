@@ -61,38 +61,42 @@ class TestMaintenancePlan(TestMaintenancePlanBase):
         self.assertEqual(len(generated_requests), 3)
         maintenance_1 = generated_requests[0]
         # First maintenance was planned 2023-01-25
-        self.assertEqual(maintenance_1.request_date, self.today_date)
+        self.assertEqual(
+            fields.Date.to_date(maintenance_1.schedule_date), self.today_date
+        )
         # Complete request:
-        maintenance_1.stage_id = self.done_stage
+        maintenance_1.state = "done"
         # Check next one:
         maintenance_2 = generated_requests[1]
         # This should be expected 2023-02-25
         self.assertEqual(
-            maintenance_2.request_date, fields.Date.from_string("2023-02-25")
+            fields.Date.to_date(maintenance_2.schedule_date),
+            fields.Date.from_string("2023-02-25"),
         )
         # Complete request and Check next one:
-        maintenance_2.stage_id = self.done_stage
+        maintenance_2.state = "done"
         maintenance_3 = generated_requests[2]
         # This one should be expected 2023-03-25
         self.assertEqual(
-            maintenance_3.request_date, fields.Date.from_string("2023-03-25")
+            fields.Date.to_date(maintenance_3.schedule_date),
+            fields.Date.from_string("2023-03-25"),
         )
         # Move it to a date before `start_maintenance_date` (the request should
         # be ignored)
         past_date = fields.Date.from_string("2022-12-25")
-        maintenance_3.request_date = past_date
+        maintenance_3.schedule_date = past_date
         self.assertNotEqual(self.maintenance_plan_1.next_maintenance_date, past_date)
         self.assertEqual(
             self.maintenance_plan_1.next_maintenance_date,
             fields.Date.from_string("2023-03-25"),
         )
-        # Move the request_date far into the future:
+        # Move the schedule_date far into the future:
         future_date = fields.Date.from_string("2023-05-25")
-        maintenance_3.request_date = future_date
+        maintenance_3.schedule_date = future_date
         self.assertEqual(self.maintenance_plan_1.next_maintenance_date, future_date)
         # Complete request in that date, next expected date should be 1 month
         # after latest request done.:
-        maintenance_3.stage_id = self.done_stage
+        maintenance_3.state = "done"
         self.assertEqual(
             self.maintenance_plan_1.next_maintenance_date,
             fields.Date.from_string("2023-06-25"),
@@ -150,7 +154,9 @@ class TestMaintenancePlan(TestMaintenancePlanBase):
             order="schedule_date asc",
         )
         self.assertEqual(len(generated_requests), 4)
-        self.assertEqual(generated_requests[-1].request_date, new_date)
+        self.assertEqual(
+            fields.Date.to_date(generated_requests[-1].schedule_date), new_date
+        )
 
     def test_generate_requests_no_equipment(self):
         with self.enter_registry_test_mode():
@@ -183,7 +189,7 @@ class TestMaintenancePlan(TestMaintenancePlanBase):
 
         self.assertEqual(len(generated_requests), 4)
         self.assertEqual(
-            generated_requests[-1].request_date,
+            fields.Date.to_date(generated_requests[-1].schedule_date),
             self.today_date + relativedelta(weeks=9),
         )
         self.assertFalse(generated_requests.mapped("equipment_id"))
@@ -225,7 +231,6 @@ class TestMaintenancePlan(TestMaintenancePlanBase):
             order="schedule_date asc",
             limit=1,
         )
-        generated_request.instruction_type = "text"
         generated_request.instruction_text = "TEST-INSTRUCTIONS"
         res = self.report_obj._render_qweb_text(
             "base_maintenance.report_maintenance_request",

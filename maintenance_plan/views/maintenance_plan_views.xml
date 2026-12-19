@@ -26,7 +26,7 @@
                             name="%(hr_equipment_request_action_from_plan)d"
                             type="action"
                             class="oe_stat_button"
-                            icon="fa-ticket"
+                            icon="confirmation_number"
                         >
                             <field
                                 string="Maintenance"
@@ -116,7 +116,7 @@
                                 <field
                                     name="instruction_google_slide"
                                     placeholder="Google Slide Link"
-                                    widget="embed_viewer"
+                                    widget="google_slide_viewer"
                                     invisible="instruction_type != 'google_slide'"
                                     required="instruction_type == 'google_slide'"
                                     nolabel="1"

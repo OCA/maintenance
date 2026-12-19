@@ -13,6 +13,8 @@ from odoo.addons.base.tests.common import BaseCommon
 # on account)
 @tagged("post_install", "-at_install")
 class TestMaintenancePlanBase(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -24,8 +26,7 @@ class TestMaintenancePlanBase(BaseCommon):
         cls.maintenance_plan_obj = cls.env["maintenance.plan"]
         cls.maintenance_equipment_obj = cls.env["maintenance.equipment"]
         cls.cron = cls.env.ref("maintenance_plan.maintenance_requests_cron")
-        cls.weekly_kind = cls.env["maintenance.kind"].create({"name": "Weekly"})
-        cls.done_stage = cls.env.ref("maintenance.stage_3")
+        cls.weekly_kind = cls.env["maintenance.kind"].create({"name": "Test Weekly"})
 
         cls.equipment_1 = cls.maintenance_equipment_obj.create({"name": "Laptop 1"})
         cls.maintenance_plan_1 = cls.maintenance_plan_obj.create(

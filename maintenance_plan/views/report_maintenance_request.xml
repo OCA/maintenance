@@ -10,10 +10,7 @@
                     - PDF: embed or link to the PDF file (share attachment)
                     - Google Slide: link to the Google Slide presentation
                 -->
-                <div
-                    t-if="doc.instruction_type == 'text' and doc.instruction_text"
-                    class="col-auto mw-100 mb-2"
-                >
+                <div t-if="doc.instruction_text" class="col-auto mw-100 mb-2">
                     <strong>Instructions:</strong>
                     <div class="m-0" t-field="doc.instruction_text" />
                 </div>

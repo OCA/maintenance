@@ -10,7 +10,7 @@
                     name="%(maintenance_plan_equipment_action)d"
                     type="action"
                     class="oe_stat_button"
-                    icon="fa-list"
+                    icon="format_list_bulleted"
                 >
                     <field
                         string="Plans"

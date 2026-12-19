@@ -12,7 +12,7 @@ from odoo.tools import safe_eval
 class MaintenancePlan(models.Model):
     _name = "maintenance.plan"
     _description = "Maintenance Plan"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ("mail.thread", "mail.activity.mixin")
 
     name = fields.Char("Description")
     active = fields.Boolean(default=True)
@@ -141,12 +141,14 @@ class MaintenancePlan(models.Model):
                 eqpmt=plan.equipment_id.name,
             )
 
-    @api.depends("maintenance_ids.stage_id.done")
+    @api.depends("maintenance_ids.state")
     def _compute_maintenance_count(self):
         for equipment in self:
             equipment.maintenance_count = len(equipment.maintenance_ids)
             equipment.maintenance_open_count = len(
-                equipment.maintenance_ids.filtered(lambda x: not x.stage_id.done)
+                equipment.maintenance_ids.filtered(
+                    lambda x: x.state not in ("done", "cancelled")
+                )
             )
 
     def get_relativedelta(self, interval, step):
@@ -163,8 +165,9 @@ class MaintenancePlan(models.Model):
         "interval",
         "interval_step",
         "start_maintenance_date",
-        "maintenance_ids.request_date",
+        "maintenance_ids.schedule_date",
         "maintenance_ids.close_date",
+        "maintenance_ids.state",
     )
     def _compute_next_maintenance(self):
         for plan in self.filtered(lambda x: x.interval > 0):
@@ -175,28 +178,31 @@ class MaintenancePlan(models.Model):
             next_maintenance_todo = self.env["maintenance.request"].search(
                 [
                     ("maintenance_plan_id", "=", plan.id),
-                    ("stage_id.done", "!=", True),
+                    ("state", "not in", ("done", "cancelled")),
                     ("close_date", "=", False),
-                    ("request_date", ">=", plan.start_maintenance_date),
+                    ("schedule_date", ">=", plan.start_maintenance_date),
                 ],
-                order="request_date asc",
+                order="schedule_date asc",
                 limit=1,
             )
 
             if next_maintenance_todo:
-                plan.next_maintenance_date = next_maintenance_todo.request_date
+                plan.next_maintenance_date = fields.Date.to_date(
+                    next_maintenance_todo.schedule_date
+                )
             else:
                 last_maintenance_done = self.env["maintenance.request"].search(
                     [
                         ("maintenance_plan_id", "=", plan.id),
-                        ("request_date", ">=", plan.start_maintenance_date),
+                        ("schedule_date", ">=", plan.start_maintenance_date),
                     ],
-                    order="request_date desc",
+                    order="schedule_date desc",
                     limit=1,
                 )
                 if last_maintenance_done:
                     plan.next_maintenance_date = (
-                        last_maintenance_done.request_date + interval_timedelta
+                        fields.Date.to_date(last_maintenance_done.schedule_date)
+                        + interval_timedelta
                     )
                 else:
                     next_date = plan.start_maintenance_date
@@ -224,7 +230,7 @@ class MaintenancePlan(models.Model):
             request = plan.equipment_id.mapped("maintenance_ids").filtered(
                 lambda r, plan=plan: (
                     r.maintenance_kind_id == plan.maintenance_kind_id
-                    and not r.stage_id.done
+                    and r.state not in ("done", "cancelled")
                     and r.maintenance_type == "preventive"
                 )
             )
