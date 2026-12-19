@@ -10,7 +10,7 @@
                     name="preview_child_list"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-sitemap"
+                    icon="account_tree"
                 >
                     <field string="Children" name="child_count" widget="statinfo" />
                 </button>
