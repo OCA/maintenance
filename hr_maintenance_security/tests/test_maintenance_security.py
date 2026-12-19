@@ -7,6 +7,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestMaintenanceSecurity(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -18,5 +20,5 @@ class TestMaintenanceSecurity(BaseCommon):
 
     def test_hr_user_no_maintenance_manager_group(self):
         self.assertNotIn(
-            self.env.ref("maintenance.group_equipment_manager"), self.hr_user.groups_id
+            self.env.ref("maintenance.group_equipment_manager"), self.hr_user.group_ids
         )
