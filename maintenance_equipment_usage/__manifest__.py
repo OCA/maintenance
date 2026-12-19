@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Maintenance Equipment Usage",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Maintenance",
     "website": "https://github.com/OCA/maintenance",
     "author": "César Fernández, Tecnativa, Odoo Community Association (OCA)",
@@ -11,8 +11,7 @@
     "depends": ["maintenance"],
     "installable": True,
     "data": [
-        "security/ir.model.access.csv",
-        "security/security.xml",
+        "security/ir.access.csv",
         "data/ir_sequence_data.xml",
         "views/maintenance_equipment_usage_views.xml",
         "views/maintenance_equipment_view.xml",

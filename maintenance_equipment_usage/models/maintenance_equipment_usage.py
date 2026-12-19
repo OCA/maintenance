@@ -8,7 +8,7 @@ from odoo.exceptions import UserError
 class MaintenanceEquipmentUsage(models.Model):
     _name = "maintenance.equipment.usage"
     _description = "Maintenance Equipment Usage"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ("mail.thread", "mail.activity.mixin")
     _order = "name desc"
 
     name = fields.Char(
@@ -19,7 +19,6 @@ class MaintenanceEquipmentUsage(models.Model):
     )
     user_id = fields.Many2one(
         comodel_name="res.users",
-        string="User",
         required=True,
         tracking=True,
     )
@@ -47,7 +46,6 @@ class MaintenanceEquipmentUsage(models.Model):
     )
     equipment_id = fields.Many2one(
         comodel_name="maintenance.equipment",
-        string="Equipment",
         required=True,
         tracking=True,
     )
@@ -71,7 +69,6 @@ class MaintenanceEquipmentUsage(models.Model):
     )
     company_id = fields.Many2one(
         comodel_name="res.company",
-        string="Company",
         required=True,
         index=True,
         default=lambda self: self.env.company.id,
