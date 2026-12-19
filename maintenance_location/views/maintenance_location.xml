@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2019 Creu Blanca
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <record model="ir.ui.view" id="maintenance_location_form_view">
+    <record id="maintenance_location_form_view" model="ir.ui.view">
         <field name="name">maintenance.location.form (in cb_maintenance)</field>
         <field name="model">maintenance.location</field>
         <field name="arch" type="xml">
@@ -41,7 +41,7 @@
             </form>
         </field>
     </record>
-    <record model="ir.ui.view" id="maintenance_location_search_view">
+    <record id="maintenance_location_search_view" model="ir.ui.view">
         <field name="name">maintenance.location.search (in cb_maintenance)</field>
         <field name="model">maintenance.location</field>
         <field name="arch" type="xml">
@@ -50,7 +50,7 @@
             </search>
         </field>
     </record>
-    <record model="ir.ui.view" id="maintenance_location_tree_view">
+    <record id="maintenance_location_tree_view" model="ir.ui.view">
         <field name="name">maintenance.location.tree (in cb_maintenance)</field>
         <field name="model">maintenance.location</field>
         <field name="arch" type="xml">
@@ -60,7 +60,7 @@
             </list>
         </field>
     </record>
-    <record model="ir.actions.act_window" id="maintenance_location_act_window">
+    <record id="maintenance_location_act_window" model="ir.actions.act_window">
         <field name="path">maintenance-location</field>
         <field name="name">Maintenance Location</field>
         <field name="res_model">maintenance.location</field>
@@ -68,7 +68,7 @@
         <field name="domain">[]</field>
         <field name="context">{}</field>
     </record>
-    <record model="ir.ui.menu" id="maintenance_location_menu">
+    <record id="maintenance_location_menu" model="ir.ui.menu">
         <field name="name">Maintenance Locations</field>
         <field name="parent_id" ref="maintenance.menu_maintenance_configuration" />
         <field name="action" ref="maintenance_location_act_window" />

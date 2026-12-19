@@ -1,32 +1,32 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <record model="maintenance.location" id="location_building_a">
+    <record id="location_building_a" model="maintenance.location">
         <field name="name">Building A</field>
         <field name="description">Main office building</field>
     </record>
 
-    <record model="maintenance.location" id="location_building_a_l1">
+    <record id="location_building_a_l1" model="maintenance.location">
         <field name="name">Level 1</field>
         <field name="parent_id" ref="location_building_a" />
     </record>
 
-    <record model="maintenance.location" id="location_building_a_l2">
+    <record id="location_building_a_l2" model="maintenance.location">
         <field name="name">Level 2</field>
         <field name="parent_id" ref="location_building_a" />
     </record>
 
-    <record model="maintenance.location" id="location_building_b">
+    <record id="location_building_b" model="maintenance.location">
         <field name="name">Building B</field>
         <field name="description">Secondary building</field>
     </record>
 
-    <record model="maintenance.location" id="location_warehouse">
+    <record id="location_warehouse" model="maintenance.location">
         <field name="name">Warehouse</field>
         <field name="description">Storage and logistics area</field>
         <field name="parent_id" ref="location_building_b" />
     </record>
 
-    <record model="maintenance.location" id="location_workshop">
+    <record id="location_workshop" model="maintenance.location">
         <field name="name">Workshop</field>
         <field name="description">Maintenance and repair workshop</field>
         <field name="parent_id" ref="location_building_b" />

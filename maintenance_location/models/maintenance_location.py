@@ -53,9 +53,11 @@ class MaintenanceLocation(models.Model):
         )
         for location in self:
             descendant_locs = all_locations.filtered(
-                lambda sub_loc, loc=location: sub_loc.parent_path
-                and sub_loc.parent_path.startswith(loc.parent_path)
-                and sub_loc.id != loc.id
+                lambda sub_loc, loc=location: (
+                    sub_loc.parent_path
+                    and sub_loc.parent_path.startswith(loc.parent_path)
+                    and sub_loc.id != loc.id
+                )
             )
             location.child_equipment_ids = all_equipments.filtered(
                 lambda eq, d_locs=descendant_locs: eq.location_id in d_locs
@@ -73,8 +75,10 @@ class MaintenanceLocation(models.Model):
         count_dict = {location.id: count for location, count in equip_data}
         for location in self:
             descendant_ids = all_locations.filtered(
-                lambda sub_loc, loc=location: sub_loc.parent_path
-                and sub_loc.parent_path.startswith(loc.parent_path)
+                lambda sub_loc, loc=location: (
+                    sub_loc.parent_path
+                    and sub_loc.parent_path.startswith(loc.parent_path)
+                )
             ).ids
 
             location.equipment_count = sum(
