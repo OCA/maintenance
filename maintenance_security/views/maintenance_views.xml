@@ -1,55 +1,55 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <!-- Redefine the permissions to display the maintenance menus. !-->
-    <record model="ir.ui.menu" id="maintenance.menu_maintenance_title">
+    <record id="maintenance.menu_maintenance_title" model="ir.ui.menu">
         <field
             name="groups_id"
             eval="[(6, 0, [ref('maintenance.group_equipment_manager')])]"
         />
     </record>
-    <record model="ir.ui.menu" id="maintenance.menu_m_dashboard">
+    <record id="maintenance.menu_m_dashboard" model="ir.ui.menu">
         <field
             name="groups_id"
             eval="[(6, 0, [ref('maintenance.group_equipment_manager')])]"
         />
     </record>
-    <record model="ir.ui.menu" id="maintenance.menu_m_request">
+    <record id="maintenance.menu_m_request" model="ir.ui.menu">
         <field
             name="groups_id"
             eval="[(6, 0, [ref('maintenance.group_equipment_manager')])]"
         />
     </record>
-    <record model="ir.ui.menu" id="maintenance.menu_m_request_form">
+    <record id="maintenance.menu_m_request_form" model="ir.ui.menu">
         <field
             name="groups_id"
             eval="[(6, 0, [ref('maintenance.group_equipment_manager')])]"
         />
     </record>
-    <record model="ir.ui.menu" id="maintenance.menu_m_request_calendar">
+    <record id="maintenance.menu_m_request_calendar" model="ir.ui.menu">
         <field
             name="groups_id"
             eval="[(6, 0, [ref('maintenance.group_equipment_manager')])]"
         />
     </record>
-    <record model="ir.ui.menu" id="maintenance.menu_equipment_form">
+    <record id="maintenance.menu_equipment_form" model="ir.ui.menu">
         <field
             name="groups_id"
             eval="[(6, 0, [ref('maintenance.group_equipment_manager')])]"
         />
     </record>
-    <record model="ir.ui.menu" id="maintenance.menu_m_reports">
+    <record id="maintenance.menu_m_reports" model="ir.ui.menu">
         <field
             name="groups_id"
             eval="[(6, 0, [ref('maintenance.group_equipment_manager')])]"
         />
     </record>
-    <record model="ir.ui.menu" id="maintenance.menu_m_reports_oee">
+    <record id="maintenance.menu_m_reports_oee" model="ir.ui.menu">
         <field
             name="groups_id"
             eval="[(6, 0, [ref('maintenance.group_equipment_manager')])]"
         />
     </record>
-    <record model="ir.ui.menu" id="maintenance.menu_m_reports_losses">
+    <record id="maintenance.menu_m_reports_losses" model="ir.ui.menu">
         <field
             name="groups_id"
             eval="[(6, 0, [ref('maintenance.group_equipment_manager')])]"
