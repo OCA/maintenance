@@ -14,14 +14,12 @@ class MaintenanceRequest(models.Model):
         readonly=False,
     )
 
-    @api.depends(
-        "equipment_id", "equipment_id.location_id", "stage_id", "stage_id.done"
-    )
+    @api.depends("equipment_id", "equipment_id.location_id", "state")
     def _compute_location_id(self):
         for record in self:
             if record.equipment_id and record.equipment_id.location_id:
-                if record.stage_id and record.stage_id.done:
-                    # if the request is done, we want keep existing location
+                if record.state in ("done", "cancelled"):
+                    # if the request is done or cancelled, keep existing location
                     pass
                 else:
                     record.location_id = record.equipment_id.location_id

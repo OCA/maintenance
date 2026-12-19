@@ -58,10 +58,7 @@ class TestMaintenanceLocation(TransactionCase):
     def test_request_location_not_updated_when_stage_done(self):
         self.request.write({"equipment_id": self.equipment.id})
         self.assertEqual(self.request.location_id.id, self.location_1.id)
-        done_stage = self.env["maintenance.stage"].create(
-            {"name": "Done", "done": True}
-        )
-        self.request.stage_id = done_stage
+        self.request.state = "done"
         # change equipment location and check that request location is NOT updated
         self.equipment.location_id = self.location_2
         self.request.invalidate_recordset()

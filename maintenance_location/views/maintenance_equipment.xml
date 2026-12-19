@@ -48,7 +48,7 @@
             <footer position="before">
                 <div t-if="record.location_id.raw_value">
                     <span>
-                        <i class="fa fa-map-marker" title='location' />
+                        <i class="oi" data-icon="location_on" title='location' />
                         <span>&amp;nbsp;<field name="location_id" /></span>
                     </span>
                 </div>
