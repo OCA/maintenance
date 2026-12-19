@@ -8,6 +8,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestMaintenanceSecurity(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -34,7 +36,6 @@ class TestMaintenanceSecurity(BaseCommon):
             cls.env.ref("maintenance.menu_m_dashboard"),
             cls.env.ref("maintenance.menu_m_request"),
             cls.env.ref("maintenance.menu_m_request_form"),
-            cls.env.ref("maintenance.menu_m_request_calendar"),
             cls.env.ref("maintenance.menu_equipment_form"),
         ]
 
