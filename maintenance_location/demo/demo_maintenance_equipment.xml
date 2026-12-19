@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="maintenance.equipment_computer3" model="maintenance.equipment">
+        <field name="location_id" ref="maintenance_location.location_workshop" />
+    </record>
+    <record id="maintenance.equipment_computer5" model="maintenance.equipment">
+        <field name="location_id" ref="maintenance_location.location_workshop" />
+    </record>
+    <record id="maintenance.equipment_computer9" model="maintenance.equipment">
+        <field name="location_id" ref="maintenance_location.location_workshop" />
+    </record>
+    <record id="maintenance.equipment_computer11" model="maintenance.equipment">
+        <field name="location_id" ref="maintenance_location.location_workshop" />
+    </record>
+</odoo>
