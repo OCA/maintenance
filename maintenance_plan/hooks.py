@@ -20,9 +20,11 @@ def post_init_hook(env):
 
         for equipment in equipments:
             request = equipment.maintenance_ids.filtered(
-                lambda r, equipment=equipment: r.maintenance_type == "preventive"
-                and not r.stage_id.done
-                and r.request_date == equipment.next_action_date
+                lambda r, equipment=equipment: (
+                    r.maintenance_type == "preventive"
+                    and not r.stage_id.done
+                    and r.request_date == equipment.next_action_date
+                )
             )
             if len(request) > 1:
                 raise UserError(
