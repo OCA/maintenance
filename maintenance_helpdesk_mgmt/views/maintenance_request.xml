@@ -1,7 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2026 Tecnativa - Christian Ramos
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <record model="ir.ui.view" id="hr_equipment_request_view_form_button_box">
+    <record id="hr_equipment_request_view_form_button_box" model="ir.ui.view">
         <field name="name">maintenance.request.form</field>
         <field name="model">maintenance.request</field>
         <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form" />
@@ -25,8 +26,8 @@
         <field name="arch" type="xml">
             <field name="schedule_date" position="after">
                 <div
-                    class="row"
                     t-if="record.helpdesk_ticket_count.value > 0"
+                    class="row"
                     groups="helpdesk_mgmt.group_helpdesk_user_own"
                 >
                     <a type="object" name="action_view_helpdesk_tickets">

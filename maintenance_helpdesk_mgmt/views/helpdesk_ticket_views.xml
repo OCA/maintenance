@@ -1,7 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2026 Tecnativa - Christian Ramos
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <record model="ir.ui.view" id="view_helpdesk_ticket_form_inherit">
+    <record id="view_helpdesk_ticket_form_inherit" model="ir.ui.view">
         <field name="name">helpdesk.ticket.form.inherit</field>
         <field name="model">helpdesk.ticket</field>
         <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form" />
@@ -38,8 +39,8 @@
             <field name="tag_ids" position="after">
                 <!-- groups explicitly set for avoiding errors if accessed by other group - see base_group_subcontractor -->
                 <div
-                    class="row"
                     t-if="record.maintenance_request_count.value > 0"
+                    class="row"
                     groups="base.group_user"
                 >
                     <a type="object" name="action_view_maintenance_request">
