@@ -67,6 +67,3 @@ msgstr "Con ticket assistenza clienti"
 #: model_terms:ir.ui.view,arch_db:maintenance_helpdesk_mgmt.helpdesk_ticket_view_search
 msgid "With maintenance requests"
 msgstr "Con richieste di manutenzione"
-
-#~ msgid "Maintenance Requests Count"
-#~ msgstr "Conta richieste manutenzione"

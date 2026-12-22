@@ -3,9 +3,8 @@
 
 {
     "name": "Maintenance Request Helpdesk Ticket",
-    "summary": """
-        Allows you to link Helpdesk Tickets with maintenance requests""",
-    "version": "19.0.1.0.0",
+    "summary": "Allows you to link Helpdesk Tickets with maintenance requests",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "Tecnativa, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/maintenance",

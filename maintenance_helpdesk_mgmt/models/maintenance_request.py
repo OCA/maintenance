@@ -31,13 +31,5 @@ class MaintenanceRequest(models.Model):
             )
 
     def action_view_helpdesk_tickets(self):
-        action = self.env["ir.actions.act_window"]._for_xml_id(
-            "helpdesk_mgmt.helpdesk_ticket_action"
-        )
-        if len(self.helpdesk_ticket_ids) > 1:
-            action["domain"] = [("id", "in", self.helpdesk_ticket_ids.ids)]
-        elif self.helpdesk_ticket_ids:
-            action["views"] = [(False, "form")]
-            action["res_id"] = self.helpdesk_ticket_ids.id
-        action["context"] = {}
-        return action
+        self.ensure_one()
+        return self.helpdesk_ticket_ids._get_records_action()
